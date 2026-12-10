@@ -1,0 +1,57 @@
+[
+  {
+    "event": "click",
+    "selector": "[data-digit]",
+    "action": "pressDigit"
+  },
+  {
+    "event": "click",
+    "selector": "#btnClear",
+    "action": "clearDigits"
+  },
+  {
+    "event": "click",
+    "selector": "#btnBack",
+    "action": "backspaceDigit"
+  },
+  {
+    "event": "click",
+    "selector": "#btnQuickNext",
+    "action": "quickNextToken"
+  },
+  {
+    "event": "click",
+    "selector": "#btnSend",
+    "action": "sendDialedToken"
+  },
+  {
+    "event": "click",
+    "selector": "#btnRecall",
+    "action": "recallActiveToken"
+  },
+  {
+    "event": "click",
+    "selector": "#btnChangeDisplay",
+    "action": "openDisplayPicker"
+  },
+  {
+    "event": "click",
+    "selector": "#btnCloseModal",
+    "action": "closeDisplayPicker"
+  },
+  {
+    "event": "keydown",
+    "selector": "body",
+    "action": "handleGlobalKey"
+  },
+  {
+    "event": "click",
+    "selector": "#btnRefreshDisplays",
+    "action": "refreshDisplays"
+  },
+  {
+    "event": "click",
+    "selector": "#btnSelectDisplay",
+    "action": "selectDisplay"
+  }
+]
