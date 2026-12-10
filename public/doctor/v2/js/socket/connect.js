@@ -32,7 +32,10 @@ export function connectDoctorSocket() {
   socket.on("connect", () => {
     if (doctorState.socket !== socket) return;
     setServerStatus("సర్వర్ కనెక్ట్ అయింది", true);
-    emitSocketMessage({ type: "doctor.init" });
+    emitSocketMessage({
+      type: "doctor.init",
+      ...(doctorState.initialUrlOid ? { targetDisplayOid: doctorState.initialUrlOid } : {})
+    });
   });
 
   socket.on("disconnect", () => {

@@ -16,7 +16,7 @@ export function dispatchMessage(message, socket, options = {}) {
     case T.DISPLAY_RETIRE:
       return retireDisplayConnection(socket, options);
     case T.DOCTOR_INIT:
-      return registerDoctor(socket, options);
+      return registerDoctor(socket, message, options);
     case T.DOCTOR_DISPLAYS_LIST:
       return listDisplaysForDoctor(socket, options);
     case T.DOCTOR_DISPLAY_SELECT:

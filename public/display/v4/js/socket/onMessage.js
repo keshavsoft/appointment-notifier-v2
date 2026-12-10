@@ -1,9 +1,12 @@
 import { handleDisplayReady } from "./handlers/displayReady.js";
 import { handleDisplayToken } from "./handlers/displayToken.js";
 import { handleDisplayRetired } from "./handlers/displayRetired.js";
+import { handleDisplayDoctorConnected } from "./handlers/displayDoctorConnected.js";
 
 const messageHandlers = {
   "display.ready": handleDisplayReady,
+  "display.doctor.opened": handleDisplayDoctorConnected,
+  "display.doctor.selected": handleDisplayDoctorConnected,
   "display.token": handleDisplayToken,
   "display.retired": handleDisplayRetired
 };

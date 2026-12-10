@@ -26,9 +26,17 @@ export function doctorSelectDisplay(message, socket, options = {}) {
 
   doctor.displayOid = displayRecord.oid;
   doctor.displayHuid = displayRecord.huid;
-  return send(socket, {
+  const selected = send(socket, {
     type: "doctor.display.selected",
     displayOid: displayRecord.oid,
     displayHuid: displayRecord.huid
   });
+  if (!selected) return false;
+
+  send(display.socket, {
+    type: "display.doctor.selected",
+    displayOid: displayRecord.oid,
+    displayHuid: displayRecord.huid
+  });
+  return true;
 }
