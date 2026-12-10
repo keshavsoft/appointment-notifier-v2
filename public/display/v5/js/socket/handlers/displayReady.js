@@ -13,5 +13,5 @@ export function handleDisplayReady(message) {
   updateIdentityLabels();
   renderTokenView();
   setDisplayStatusText(`Display #${message.huid} is online and ready for tokens.`);
-  openRegistrationModal();
+  if (!message.restored) openRegistrationModal();
 }

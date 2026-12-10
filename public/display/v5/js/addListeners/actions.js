@@ -35,8 +35,15 @@ export const actions = {
   },
 
   toggleVoice() {
+    if (!displayState.audioUnlocked) {
+      displayState.voiceEnabled = true;
+      unlockDisplayAudio();
+      updateVoiceButton(true, displayState.audioUnlocked);
+      return;
+    }
+
     displayState.voiceEnabled = !displayState.voiceEnabled;
-    updateVoiceButton(displayState.voiceEnabled);
+    updateVoiceButton(displayState.voiceEnabled, displayState.audioUnlocked);
     unlockDisplayAudio();
   }
 };

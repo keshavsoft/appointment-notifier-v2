@@ -6,6 +6,7 @@ export const displayState = {
   activeCall: null,
   voiceEnabled: true,
   audioCtx: null,
+  audioUnlocked: false,
   audioCache: {}
 };
 

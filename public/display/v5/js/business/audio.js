@@ -1,24 +1,14 @@
 import { displayState } from "../state/store.js";
+import { updateVoiceButton } from "../dom/voiceButton.js";
 
 const backupAudio = document.getElementById("backupAudio");
+let audioUnlockPromise = null;
 
-// Mirrors the original public/tv/index.html audio initialization flow.
-// AudioContext is created when an announcement is played; no pointer event is required.
-function getAudioContext() {
+function createAudioContext() {
   if (!displayState.audioCtx) {
     const Audio = window.AudioContext || window.webkitAudioContext;
     displayState.audioCtx = Audio ? new Audio() : null;
   }
-
-  if (displayState.audioCtx?.state === "suspended") {
-    try {
-      const resumeResult = displayState.audioCtx.resume();
-      resumeResult?.catch?.(() => {});
-    } catch (error) {
-      // The HTMLAudioElement fallback remains available when Web Audio cannot resume.
-    }
-  }
-
   return displayState.audioCtx;
 }
 
@@ -27,9 +17,9 @@ function getAudioUrl(file) {
 }
 
 function playSequence(urls) {
-  if (!urls?.length || !displayState.voiceEnabled) return;
+  if (!urls?.length || !displayState.voiceEnabled || !displayState.audioUnlocked) return;
 
-  const ctx = getAudioContext();
+  const ctx = displayState.audioCtx;
   let index = 0;
 
   function playNext() {
@@ -74,11 +64,36 @@ function playSequence(urls) {
 }
 
 export function unlockDisplayAudio() {
-  getAudioContext();
+  if (displayState.audioUnlocked) return Promise.resolve(true);
+  if (audioUnlockPromise) return audioUnlockPromise;
+
+  const ctx = createAudioContext();
+  if (!ctx) {
+    displayState.audioUnlocked = true;
+    updateVoiceButton(displayState.voiceEnabled, true);
+    return Promise.resolve(true);
+  }
+
+  audioUnlockPromise = Promise.resolve(ctx.state === "running" ? undefined : ctx.resume())
+    .then(() => {
+      displayState.audioUnlocked = ctx.state === "running";
+      updateVoiceButton(displayState.voiceEnabled, displayState.audioUnlocked);
+      return displayState.audioUnlocked;
+    })
+    .catch(() => {
+      updateVoiceButton(displayState.voiceEnabled, false);
+      return false;
+    })
+    .finally(() => {
+      audioUnlockPromise = null;
+    });
+
+  return audioUnlockPromise;
 }
 
 export function playTokenAudio(numStr) {
   const number = Number(numStr);
+  if (!displayState.voiceEnabled || !displayState.audioUnlocked) return;
   if (!Number.isFinite(number) || number < 1 || number > 99) return;
 
   const file = number <= 10
