@@ -1,4 +1,4 @@
-import { sendText, serveStatic } from "./serveStatic.js";
+import { createStaticHandler } from "./static-simple/index.js";
 
 function normalizePathname(pathname) {
   return pathname.length > 1 && pathname.endsWith("/")
@@ -6,11 +6,16 @@ function normalizePathname(pathname) {
     : pathname;
 }
 
+function isApiPath(pathname) {
+  return pathname === "/api" || pathname.startsWith("/api/");
+}
+
 export function createRequestHandler({ openApiApp, publicDir }) {
   const openApiPaths = new Set([
     "/openapi3.json",
     ...openApiApp.routes.map((route) => route.path)
   ]);
+  const handleStatic = createStaticHandler({ rootDir: publicDir });
 
   return (req, res) => {
     let parsedUrl;
@@ -20,14 +25,11 @@ export function createRequestHandler({ openApiApp, publicDir }) {
       return openApiApp.server.emit("request", req, res);
     }
 
-    if (openApiPaths.has(normalizePathname(parsedUrl.pathname))) {
+    const pathname = normalizePathname(parsedUrl.pathname);
+    if (openApiPaths.has(pathname) || isApiPath(pathname)) {
       return openApiApp.server.emit("request", req, res);
     }
 
-    serveStatic(req, res, parsedUrl, publicDir).catch((error) => {
-      console.error(error);
-      if (!res.headersSent) sendText(res, 500, "Internal Server Error");
-      else res.destroy();
-    });
+    return handleStatic(req, res, parsedUrl);
   };
 }

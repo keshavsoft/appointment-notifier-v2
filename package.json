@@ -1,6 +1,6 @@
 {
   "name": "appointment-notifier-v2",
-  "version": "2.1.3",
+  "version": "2.1.4",
   "description": "CareCall Smart Clinic Queue Notifier — Lean Version 2",
   "private": true,
   "type": "module",
@@ -12,7 +12,7 @@
     "node": ">=20.6.0"
   },
   "dependencies": {
-    "openapi-simple": "^1.1.2",
+    "openapi-simple": "file:../openapi-simple",
     "socket.io": "^4.8.4"
   }
 }

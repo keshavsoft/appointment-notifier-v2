@@ -23,7 +23,11 @@ function parseByteRange(header, totalSize) {
   return { start, end };
 }
 
-export async function serveStatic(req, res, parsedUrl, publicDir) {
+function resolveMimeTypes(customMimeTypes) {
+  return customMimeTypes ? { ...MIME_TYPES, ...customMimeTypes } : MIME_TYPES;
+}
+
+export async function serveStatic(req, res, parsedUrl, rootDir, options = {}) {
   if (req.method !== "GET" && req.method !== "HEAD") {
     return sendText(res, 405, "Method Not Allowed", { Allow: "GET, HEAD" });
   }
@@ -36,8 +40,9 @@ export async function serveStatic(req, res, parsedUrl, publicDir) {
   }
   if (decodedPath.includes("\0")) return sendText(res, 400, "Bad Request");
 
-  let targetPath = path.resolve(publicDir, decodedPath.replace(/^[/\\]+/, ""));
-  if (targetPath !== publicDir && !targetPath.startsWith(publicDir + path.sep)) {
+  const resolvedRoot = path.resolve(rootDir);
+  let targetPath = path.resolve(resolvedRoot, decodedPath.replace(/^[/\\]+/, ""));
+  if (targetPath !== resolvedRoot && !targetPath.startsWith(resolvedRoot + path.sep)) {
     return sendText(res, 403, "Forbidden");
   }
 
@@ -53,17 +58,20 @@ export async function serveStatic(req, res, parsedUrl, publicDir) {
       res.writeHead(301, { Location: `${parsedUrl.pathname}/${parsedUrl.search}` });
       return res.end();
     }
-    targetPath = path.join(targetPath, "index.html");
+    const indexFile = options.indexFile ?? "index.html";
+    targetPath = path.join(targetPath, indexFile);
     try {
       info = await stat(targetPath);
     } catch {
       return sendText(res, 404, "Not Found");
     }
+    if (info.isDirectory()) return sendText(res, 404, "Not Found");
   }
 
+  const mimeTypes = options.mimeTypes ?? MIME_TYPES;
   const ext = path.extname(targetPath).toLowerCase();
   const baseHeaders = {
-    "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
+    "Content-Type": mimeTypes[ext] || "application/octet-stream",
     "Accept-Ranges": "bytes"
   };
 
@@ -85,4 +93,37 @@ export async function serveStatic(req, res, parsedUrl, publicDir) {
   res.writeHead(200, { ...baseHeaders, "Content-Length": info.size });
   if (req.method === "HEAD") return res.end();
   return createReadStream(targetPath).on("error", () => res.destroy()).pipe(res);
+}
+
+export function createStaticHandler({
+  rootDir,
+  indexFile = "index.html",
+  mimeTypes
+} = {}) {
+  if (typeof rootDir !== "string" || !rootDir.trim()) {
+    throw new TypeError("rootDir must be a non-empty string");
+  }
+
+  const resolvedRoot = path.resolve(rootDir);
+  const resolvedOptions = {
+    indexFile,
+    mimeTypes: resolveMimeTypes(mimeTypes)
+  };
+
+  return (req, res, parsedUrl) => {
+    let url = parsedUrl;
+    if (!url) {
+      try {
+        url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
+      } catch {
+        return sendText(res, 400, "Bad Request");
+      }
+    }
+
+    return serveStatic(req, res, url, resolvedRoot, resolvedOptions).catch((error) => {
+      console.error(error);
+      if (!res.headersSent) sendText(res, 500, "Internal Server Error");
+      else res.destroy();
+    });
+  };
 }
