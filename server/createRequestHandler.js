@@ -10,7 +10,7 @@ function isApiPath(pathname) {
   return pathname === "/api" || pathname.startsWith("/api/");
 }
 
-export function createRequestHandler({ openApiApp, publicDir }) {
+export function createRequestHandler({ openApiApp, publicDir, pocHandler }) {
   const openApiPaths = new Set([
     "/openapi3.json",
     ...openApiApp.routes.map((route) => route.path)
@@ -26,6 +26,9 @@ export function createRequestHandler({ openApiApp, publicDir }) {
     }
 
     const pathname = normalizePathname(parsedUrl.pathname);
+    if (pocHandler && (pathname === "/poc" || pathname.startsWith("/poc/"))) {
+      return pocHandler(req, res, parsedUrl);
+    }
     if (openApiPaths.has(pathname) || isApiPath(pathname)) {
       return openApiApp.server.emit("request", req, res);
     }

@@ -12,6 +12,7 @@
     "node": ">=20.6.0"
   },
   "dependencies": {
+    "openapi-backend": "^5.26.1",
     "openapi-simple": "file:../openapi-simple",
     "socket.io": "^4.8.4"
   }

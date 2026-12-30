@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createApp as createOpenApiApp } from "openapi-simple/v3";
 import { createRequestHandler } from "./server/createRequestHandler.js";
+import { createOpenApiBackendPoc } from "./server/openapiBackendPoc.js";
 import { attachSocketIoServer as attachSocketIoV8 } from "./ws/socketio/v8/attachSocketIoServer.js";
 
 if (process.env.NODE_ENV !== "production" && typeof process.loadEnvFile === "function") {
@@ -21,7 +22,12 @@ const openApiApp = await createOpenApiApp({
   dataRoot: "./data"
 });
 
-const httpServer = createServer(createRequestHandler({ openApiApp, publicDir: PUBLIC_DIR }));
+const pocHandler = await createOpenApiBackendPoc({
+  store: openApiApp.store,
+  apiRoot: "/poc"
+});
+
+const httpServer = createServer(createRequestHandler({ openApiApp, publicDir: PUBLIC_DIR, pocHandler }));
 attachSocketIoV8(httpServer, { path: "/socket.io/v8" });
 
 httpServer.listen(PORT, "0.0.0.0", () => {
@@ -31,4 +37,6 @@ httpServer.listen(PORT, "0.0.0.0", () => {
   for (const route of openApiApp.routes) {
     console.log(`OpenAPI 3 route: ${route.method} ${route.path} -> data/${route.resourceName}.json`);
   }
+  console.log("POC (openapi-backend): /poc/api/v1/appointments/{show,create,create-and-redirect,update,delete,:id}");
+  console.log("POC page: /bookings/v7/poc-openapi-backend.html");
 });

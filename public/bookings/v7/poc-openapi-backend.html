@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POC — openapi-backend (JSON + Form + CRUD)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+  <main class="container py-4" style="max-width: 820px;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div>
+        <h1 class="h4 mb-0">POC: <code>openapi-backend</code></h1>
+        <small class="text-secondary">JSON + <code>application/x-www-form-urlencoded</code> + <code>303</code> redirect + full CRUD under <code>/poc/api/v1/appointments/*</code></small>
+      </div>
+      <a class="btn btn-sm btn-outline-secondary" href="./show/index.html">Existing Show</a>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body">
+            <h2 class="h6 mb-2">1. Native HTML Form (<code>x-www-form-urlencoded</code> + <code>303</code>)</h2>
+            <p class="small text-secondary mb-2">Zero JS — submits directly to <code>POST /poc/api/v1/appointments/create-and-redirect</code>.</p>
+            <form action="/poc/api/v1/appointments/create-and-redirect" method="POST">
+              <div class="mb-2">
+                <label for="form-date" class="form-label form-label-sm mb-1">date</label>
+                <input type="date" class="form-control form-control-sm" id="form-date" name="date" required>
+              </div>
+              <div class="mb-2">
+                <label for="form-name" class="form-label form-label-sm mb-1">patientName</label>
+                <input type="text" class="form-control form-control-sm" id="form-name" name="patientName" placeholder="Form Patient" required>
+              </div>
+              <div class="mb-3">
+                <label for="form-mobile" class="form-label form-label-sm mb-1">mobile (optional)</label>
+                <input type="tel" class="form-control form-control-sm" id="form-mobile" name="mobile" placeholder="Leave blank or 9876543210">
+              </div>
+              <button type="submit" class="btn btn-sm btn-primary w-100">Submit HTML Form (303 Redirect)</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body">
+            <h2 class="h6 mb-2">2. JSON API (<code>application/json</code> → <code>201 + Location</code>)</h2>
+            <p class="small text-secondary mb-2">Calls <code>POST /poc/api/v1/appointments/create</code> via <code>fetch</code>.</p>
+            <form id="json-form">
+              <div class="mb-2">
+                <label for="json-date" class="form-label form-label-sm mb-1">date</label>
+                <input type="date" class="form-control form-control-sm" id="json-date" required>
+              </div>
+              <div class="mb-2">
+                <label for="json-name" class="form-label form-label-sm mb-1">patientName</label>
+                <input type="text" class="form-control form-control-sm" id="json-name" placeholder="JSON Patient" required>
+              </div>
+              <div class="mb-3">
+                <label for="json-mobile" class="form-label form-label-sm mb-1">mobile (optional)</label>
+                <input type="tel" class="form-control form-control-sm" id="json-mobile" placeholder="9876543210">
+              </div>
+              <button type="submit" class="btn btn-sm btn-success w-100">Create JSON (201)</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="status-box" class="alert d-none py-2" role="alert"></div>
+
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h6 mb-0">Saved Appointments (<code>GET /poc/api/v1/appointments/show</code>)</h2>
+          <button type="button" id="refresh-btn" class="btn btn-sm btn-outline-primary">Refresh List</button>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm table-striped align-middle mb-0">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Date</th>
+                <th>Patient</th>
+                <th>Mobile</th>
+                <th class="text-end">Actions (<code>/{id}</code>)</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const BASE = "/poc/api/v1/appointments";
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const defaultDate = tomorrow.toISOString().slice(0, 10);
+    document.getElementById("form-date").value = defaultDate;
+    document.getElementById("json-date").value = defaultDate;
+
+    const statusBox = document.getElementById("status-box");
+    const rowsBody = document.getElementById("rows");
+
+    function showStatus(kind, text) {
+      statusBox.className = `alert alert-${kind} py-2`;
+      statusBox.textContent = text;
+    }
+
+    function addButton(container, label, className, onClick) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `btn btn-sm ${className}`;
+      btn.textContent = label;
+      btn.addEventListener("click", onClick);
+      container.appendChild(btn);
+    }
+
+    async function loadRows() {
+      const response = await fetch(`${BASE}/show`);
+      const data = await response.json();
+      rowsBody.textContent = "";
+      for (const row of data) {
+        const tr = document.createElement("tr");
+        for (const value of [row.id ?? "", row.date ?? "", row.patientName ?? "", row.mobile ?? ""]) {
+          const td = document.createElement("td");
+          td.textContent = String(value);
+          tr.appendChild(td);
+        }
+
+        const actionsTd = document.createElement("td");
+        actionsTd.className = "text-end d-flex justify-content-end gap-1";
+
+        addButton(actionsTd, "Rename", "btn-outline-secondary", async () => {
+          const nextName = prompt("New patientName:", row.patientName ?? "");
+          if (nextName === null) return;
+          const res = await fetch(`${BASE}/${encodeURIComponent(row.id)}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ patientName: nextName })
+          });
+          const body = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            const detail = body.details?.[0]?.message ? ` (${body.details[0].message})` : "";
+            showStatus("danger", `PATCH ${res.status}: ${body.error || "Failed"}${detail}`);
+            return;
+          }
+          showStatus("success", `PATCH ${res.status}: updated ID ${body.id}`);
+          await loadRows();
+        });
+
+        addButton(actionsTd, "Delete", "btn-outline-danger", async () => {
+          const res = await fetch(`${BASE}/${encodeURIComponent(row.id)}`, { method: "DELETE" });
+          if (res.status !== 204) {
+            const body = await res.json().catch(() => ({}));
+            showStatus("danger", `DELETE ${res.status}: ${body.error || "Failed"}`);
+            return;
+          }
+          showStatus("success", `DELETE 204: deleted ID ${row.id}`);
+          await loadRows();
+        });
+
+        tr.appendChild(actionsTd);
+        rowsBody.appendChild(tr);
+      }
+    }
+
+    document.getElementById("refresh-btn").addEventListener("click", () => loadRows());
+
+    document.getElementById("json-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const payload = {
+        date: document.getElementById("json-date").value.trim(),
+        patientName: document.getElementById("json-name").value.trim()
+      };
+      const mobile = document.getElementById("json-mobile").value.trim();
+      if (mobile) payload.mobile = mobile;
+
+      const res = await fetch(`${BASE}/create`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const detail = result.details?.[0]?.message ? ` (${result.details[0].message})` : "";
+        showStatus("danger", `POST ${res.status}: ${result.error || "Failed"}${detail}`);
+        return;
+      }
+
+      const location = res.headers.get("location") || "";
+      showStatus("success", `POST ${res.status}: created ID ${result.id} (Location: ${location})`);
+      document.getElementById("json-name").value = "";
+      document.getElementById("json-mobile").value = "";
+      await loadRows();
+    });
+
+    loadRows().catch((err) => showStatus("danger", err.message));
+  </script>
+</body>
+
+</html>
