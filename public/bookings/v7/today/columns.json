@@ -1,0 +1,32 @@
+[
+  {
+    "columnName": "patientName",
+    "label": "patientName",
+    "type": "text",
+    "width": "260px"
+  },
+  {
+    "columnName": "mobile",
+    "label": "mobile",
+    "type": "text",
+    "width": "180px"
+  },
+  {
+    "columnName": "createdAt",
+    "label": "createdAt",
+    "type": "text",
+    "width": "180px"
+  },
+  {
+    "columnName": "timeLapsed",
+    "label": "timeLapsed",
+    "type": "text",
+    "width": "150px"
+  },
+  {
+    "columnName": "tokenNumber",
+    "label": "tokenNumber",
+    "type": "text",
+    "width": "180px"
+  }
+]

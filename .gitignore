@@ -11,3 +11,5 @@ npm-debug.log*
 
 # Runtime WebSocket diagnostics (do not commit machine-specific logs)
 logs/
+
+data/
