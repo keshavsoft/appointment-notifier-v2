@@ -1,6 +1,6 @@
 import columns from "./columns.json" with { type: "json" };
 
-const fetchUrl = "/bookings/v4/clinics/show";
+const fetchUrl = "/api/v1/appointments/show";
 
 async function getData() {
     const response = await fetch(fetchUrl);

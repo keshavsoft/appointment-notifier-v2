@@ -1,6 +1,6 @@
 import columns from "./columns.json" with { type: "json" };
 
-const fetchUrl = "/bookings/v4/clinics/show";
+const fetchUrl = "/api/v1/appointments/show";
 
 async function getData() {
     const response = await fetch(fetchUrl);
@@ -9,7 +9,10 @@ async function getData() {
     }
     const data = await response.json();
     console.log(data);
-    return data;
+    return data.map((row) => ({
+        ...row,
+        createdAt: row.createdAt ?? (row.id ? new Date(row.id).toISOString() : "")
+    }));
 };
 
 const start = async () => {
