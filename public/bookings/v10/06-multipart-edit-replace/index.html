@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Story 06 — Replace or Keep File (multipart + _method=PATCH)</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <main class="shell">
+    <nav class="breadcrumb" aria-label="Story navigation">
+      <a href="../index.html">← All Stories</a>
+      <a href="../07-multipart-gallery/index.html">Next: 07 Gallery →</a>
+    </nav>
+
+    <header class="story-header">
+      <span class="badge">Story 06 · multipart + _method=PATCH</span>
+      <h1>Edit Booking &amp; Replace File</h1>
+      <p class="story-note">Combines <code>enctype="multipart/form-data"</code> with hidden <code>_method=PATCH</code>. Leave the file input blank to keep the existing attachment, or pick a new file to replace its metadata and link.</p>
+    </header>
+
+    <p id="status" class="status" role="status" aria-live="polite">Checking record ID…</p>
+
+    <section id="picker" class="card" hidden aria-labelledby="picker-heading">
+      <h2 id="picker-heading">Pick a booking to edit</h2>
+      <div id="picker-list" class="picker-list"></div>
+    </section>
+
+    <section id="editor" class="card" hidden aria-labelledby="edit-heading">
+      <h2 id="edit-heading">Update Fields &amp; Attachment</h2>
+
+      <div id="current-file" class="file-box" hidden></div>
+
+      <form id="edit-form" method="POST" enctype="multipart/form-data" aria-labelledby="edit-heading">
+        <input type="hidden" name="_method" value="PATCH">
+
+        <div class="field">
+          <label for="patientName">Patient name <span aria-hidden="true">*</span></label>
+          <input type="text" id="patientName" name="patientName" minlength="1" autocomplete="name" required>
+        </div>
+
+        <div class="field">
+          <label for="attachment">New attachment (optional)</label>
+          <input type="file" id="attachment" name="attachment" aria-describedby="file-help">
+          <span id="file-help" class="help">Leave blank to keep the existing saved attachment untouched.</span>
+        </div>
+
+        <button type="submit" class="btn-purple">Save update (multipart POST → PATCH)</button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="./index.js"></script>
+</body>
+
+</html>

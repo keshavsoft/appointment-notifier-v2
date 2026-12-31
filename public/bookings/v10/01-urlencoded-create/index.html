@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Story 01 — Pure HTML Form Create (Zero JS)</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <main class="shell">
+    <nav class="breadcrumb" aria-label="Story navigation">
+      <a href="../index.html">← All Stories</a>
+      <a href="../02-urlencoded-list/index.html">Next: 02 List →</a>
+    </nav>
+
+    <header class="story-header">
+      <span class="badge">Story 01 · POST → 303 · Zero JS</span>
+      <h1>Classic HTML Form Create</h1>
+      <p class="story-note">This page has <strong>no JavaScript at all</strong>. The browser sends a plain <code>application/x-www-form-urlencoded</code> POST to <code>/api/v1/appointments/form/create</code>, and OpenAPI Simple V7 replies with <code>303 See Other</code> pointing to <code>/bookings/v9/</code> (declared in <code>openapi3.json</code>).</p>
+    </header>
+
+    <section class="card" aria-labelledby="form-heading">
+      <h2 id="form-heading">New Appointment</h2>
+      <form action="/api/v1/appointments/form/create" method="POST" aria-labelledby="form-heading">
+        <div class="field">
+          <label for="date">Date <span aria-hidden="true">*</span></label>
+          <input type="date" id="date" name="date" required aria-describedby="date-help" enterkeyhint="next">
+          <span id="date-help" class="help">Format: YYYY-MM-DD.</span>
+        </div>
+
+        <div class="field">
+          <label for="patientName">Patient name <span aria-hidden="true">*</span></label>
+          <input type="text" id="patientName" name="patientName" minlength="1" autocomplete="name" required aria-describedby="name-help" enterkeyhint="next">
+          <span id="name-help" class="help">Required. Enter full patient name.</span>
+        </div>
+
+        <div class="field">
+          <label for="mobile">Mobile number (optional)</label>
+          <input type="tel" id="mobile" name="mobile" inputmode="tel" autocomplete="tel" minlength="7" maxlength="15" pattern="[0-9+\-\s]+" aria-describedby="mobile-help" enterkeyhint="done">
+          <span id="mobile-help" class="help">7–15 characters (digits, +, -, spaces). Blank optional fields are omitted by V7.</span>
+        </div>
+
+        <button type="submit" class="btn-primary">Create booking (POST)</button>
+      </form>
+    </section>
+
+    <aside class="callout">
+      <strong>Try it in DevTools:</strong> Open Network → enable <em>Preserve log</em> → submit. You'll see <code>POST /api/v1/appointments/form/create</code> return <strong>303</strong> with <code>Location: /bookings/v9/</code>.
+    </aside>
+  </main>
+</body>
+
+</html>

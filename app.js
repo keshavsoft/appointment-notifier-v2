@@ -1,7 +1,7 @@
 import { createServer } from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { createApp as createOpenApiApp } from "openapi-simple/v5";
+import { createApp as createOpenApiApp } from "openapi-simple/v7";
 import { createRequestHandler } from "./server/createRequestHandler.js";
 import { attachSocketIoServer as attachSocketIoV8 } from "./ws/socketio/v8/attachSocketIoServer.js";
 

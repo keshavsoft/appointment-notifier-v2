@@ -154,6 +154,137 @@
           }
         }
       }
+    },
+    "/api/v1/appointments/form/create": {
+      "post": {
+        "operationId": "createAppointmentForm",
+        "tags": [
+          "appointments"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/AppointmentFormInput"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/AppointmentFormInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "303": {
+            "description": "Appointment created; redirect back to native form UI",
+            "headers": {
+              "Location": {
+                "description": "Bookings V9 page",
+                "schema": {
+                  "type": "string",
+                  "default": "/bookings/v9/"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error"
+          }
+        }
+      }
+    },
+    "/api/v1/appointments/form/update": {
+      "patch": {
+        "operationId": "updateAppointmentForm",
+        "tags": [
+          "appointments"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/AppointmentFormPatch"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/AppointmentFormPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "303": {
+            "description": "Appointment updated; redirect back to native form UI",
+            "headers": {
+              "Location": {
+                "description": "Bookings V9 page",
+                "schema": {
+                  "type": "string",
+                  "default": "/bookings/v9/"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error or missing id"
+          },
+          "404": {
+            "description": "Appointment not found"
+          }
+        }
+      }
+    },
+    "/api/v1/appointments/form/delete": {
+      "delete": {
+        "operationId": "deleteAppointmentForm",
+        "tags": [
+          "appointments"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "303": {
+            "description": "Appointment deleted; redirect back to native form UI",
+            "headers": {
+              "Location": {
+                "description": "Bookings V9 page",
+                "schema": {
+                  "type": "string",
+                  "default": "/bookings/v9/"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing id"
+          },
+          "404": {
+            "description": "Appointment not found"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -198,6 +329,84 @@
             "minLength": 7,
             "maxLength": 15,
             "pattern": "^[0-9+\\-\\s]+$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "FileMetadata": {
+        "type": "object",
+        "required": [
+          "filename",
+          "contentType",
+          "size",
+          "storedAs",
+          "url"
+        ],
+        "properties": {
+          "filename": {
+            "type": "string"
+          },
+          "contentType": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "storedAs": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AppointmentFormInput": {
+        "type": "object",
+        "required": [
+          "date",
+          "patientName"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "patientName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mobile": {
+            "type": "string",
+            "minLength": 7,
+            "maxLength": 15,
+            "pattern": "^[0-9+\\-\\s]+$"
+          },
+          "attachment": {
+            "$ref": "#/components/schemas/FileMetadata"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AppointmentFormPatch": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "patientName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mobile": {
+            "type": "string",
+            "minLength": 7,
+            "maxLength": 15,
+            "pattern": "^[0-9+\\-\\s]+$"
+          },
+          "attachment": {
+            "$ref": "#/components/schemas/FileMetadata"
           }
         },
         "additionalProperties": false

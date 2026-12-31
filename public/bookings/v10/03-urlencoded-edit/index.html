@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Story 03 — Edit Form (_method=PATCH)</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <main class="shell">
+    <nav class="breadcrumb" aria-label="Story navigation">
+      <a href="../index.html">← All Stories</a>
+      <a href="../04-urlencoded-delete/index.html">Next: 04 Delete →</a>
+    </nav>
+
+    <header class="story-header">
+      <span class="badge">Story 03 · POST → PATCH · _method</span>
+      <h1>Edit Form (URL-Encoded Override)</h1>
+      <p class="story-note">HTML forms only send <code>GET</code> or <code>POST</code>. This form submits <code>POST</code> with a hidden <code>_method=PATCH</code> field and <code>?id=</code> in the action URL; OpenAPI Simple V7 swaps it to <code>PATCH</code>, strips <code>_method</code>, validates, updates JSON, and replies <code>303</code> → <code>/bookings/v9/</code>.</p>
+    </header>
+
+    <p id="status" class="status" role="status" aria-live="polite">Checking record ID…</p>
+
+    <section id="picker" class="card" hidden aria-labelledby="picker-heading">
+      <h2 id="picker-heading">Pick a booking to edit</h2>
+      <div id="picker-list" class="picker-list"></div>
+    </section>
+
+    <section id="editor" class="card" hidden aria-labelledby="edit-heading">
+      <h2 id="edit-heading">Update Appointment</h2>
+      <form id="edit-form" method="POST" aria-labelledby="edit-heading">
+        <input type="hidden" name="_method" value="PATCH">
+
+        <div class="field">
+          <label for="date">Date <span aria-hidden="true">*</span></label>
+          <input type="date" id="date" name="date" required aria-describedby="date-help">
+          <span id="date-help" class="help">Format: YYYY-MM-DD.</span>
+        </div>
+
+        <div class="field">
+          <label for="patientName">Patient name <span aria-hidden="true">*</span></label>
+          <input type="text" id="patientName" name="patientName" minlength="1" autocomplete="name" required>
+        </div>
+
+        <div class="field">
+          <label for="mobile">Mobile number (optional)</label>
+          <input type="tel" id="mobile" name="mobile" inputmode="tel" autocomplete="tel" minlength="7" maxlength="15" pattern="[0-9+\-\s]+" aria-describedby="mobile-help">
+          <span id="mobile-help" class="help">Leaving an optional field blank keeps the existing saved value.</span>
+        </div>
+
+        <button type="submit" class="btn-amber">Save changes (POST → PATCH)</button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="./index.js"></script>
+</body>
+
+</html>

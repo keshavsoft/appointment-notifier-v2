@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Story 02 — List Bookings (GET)</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <main class="shell">
+    <nav class="breadcrumb" aria-label="Story navigation">
+      <a href="../index.html">← All Stories</a>
+      <a href="../03-urlencoded-edit/index.html">Next: 03 Edit →</a>
+    </nav>
+
+    <header class="story-header">
+      <span class="badge">Story 02 · GET → 200 JSON</span>
+      <h1>List Bookings</h1>
+      <p class="story-note">Reads all records from <code>GET /api/v1/appointments/show</code> and links each row directly to its standalone Edit, Replace File, and Delete story pages via <code>?id=</code>.</p>
+    </header>
+
+    <div class="toolbar">
+      <p id="status" class="status" role="status" aria-live="polite">Loading appointments…</p>
+      <button id="refresh" type="button" class="btn-secondary">Refresh</button>
+    </div>
+
+    <div id="rows" class="list"></div>
+  </main>
+
+  <script type="module" src="./index.js"></script>
+</body>
+
+</html>

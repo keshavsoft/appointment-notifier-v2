@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookings V9 — Native Form _method &amp; 303 Test</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: #f4f6f9;
+    }
+
+    .page-shell {
+      max-width: 760px;
+    }
+
+    .field-group {
+      margin-block-end: 1rem;
+    }
+
+    .field-group label {
+      display: inline-block;
+      margin-block-end: 0.25rem;
+      font-weight: 600;
+    }
+
+    .page-shell input.form-control,
+    .page-shell button.btn-touch {
+      font-size: max(1rem, 1em);
+      min-height: 48px;
+    }
+
+    .page-shell input:focus-visible,
+    .page-shell button:focus-visible,
+    .page-shell a:focus-visible {
+      outline: 3px solid #0b57d0;
+      outline-offset: 2px;
+    }
+
+    .page-shell input:user-invalid {
+      border-color: #b02a37;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container py-4 page-shell">
+    <header class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-4">
+      <div>
+        <div class="text-uppercase text-primary small fw-bold">OpenAPI Simple V7 Testbed</div>
+        <h1 class="h3 fw-bold mb-1">Bookings V9 — Native Forms</h1>
+        <p class="text-secondary mb-0">Pure HTML <code>POST</code> forms using <code>_method</code> override (<code>PATCH</code> / <code>DELETE</code>) and <code>303</code> redirects.</p>
+      </div>
+      <nav class="d-flex gap-2" aria-label="Booking pages">
+        <a class="btn btn-sm btn-outline-secondary" href="../index.html">Bookings</a>
+        <a class="btn btn-sm btn-outline-secondary" href="../v8/index.html">V8 (JSON)</a>
+        <a class="btn btn-sm btn-outline-secondary" href="../v7/index.html">V7</a>
+      </nav>
+    </header>
+
+    <section class="card shadow-sm border-0 mb-4" aria-labelledby="create-heading">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <h2 id="create-heading" class="h5 fw-bold mb-0">Create appointment (POST → 303)</h2>
+          <code class="small text-secondary">/api/v1/appointments/form/create</code>
+        </div>
+
+        <form action="/api/v1/appointments/form/create" method="POST" enctype="multipart/form-data" aria-labelledby="create-heading">
+          <div class="field-group">
+            <label for="create-date">Date <span aria-hidden="true">*</span></label>
+            <input type="date" class="form-control" id="create-date" name="date" required aria-describedby="create-date-help" enterkeyhint="next">
+            <div id="create-date-help" class="form-text">Format: YYYY-MM-DD.</div>
+          </div>
+
+          <div class="field-group">
+            <label for="create-patientName">Patient name <span aria-hidden="true">*</span></label>
+            <input type="text" class="form-control" id="create-patientName" name="patientName" minlength="1" autocomplete="name" required aria-describedby="create-name-help" enterkeyhint="next">
+            <div id="create-name-help" class="form-text">Required. Enter full patient name.</div>
+          </div>
+
+          <div class="field-group">
+            <label for="create-mobile">Mobile number (optional)</label>
+            <input type="tel" class="form-control" id="create-mobile" name="mobile" inputmode="tel" autocomplete="tel" minlength="7" maxlength="15" pattern="[0-9+\-\s]+" aria-describedby="create-mobile-help" enterkeyhint="done">
+            <div id="create-mobile-help" class="form-text">7–15 characters (digits, +, -, spaces). Blank optional fields are omitted by V7.</div>
+          </div>
+
+          <div class="field-group">
+            <label for="create-attachment">Attachment (optional — tests multipart/form-data)</label>
+            <input type="file" class="form-control" id="create-attachment" name="attachment" aria-describedby="create-attachment-help">
+            <div id="create-attachment-help" class="form-text">Pick any small image, PDF, or text file (under 1 MB). Saved to <code>data/uploads/</code> with metadata in <code>appointments.json</code>.</div>
+          </div>
+
+          <div class="d-flex justify-content-end">
+            <button type="submit" class="btn btn-success btn-touch px-4">Create booking</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section aria-labelledby="list-heading">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <h2 id="list-heading" class="h5 fw-bold mb-0">Existing appointments (PATCH / DELETE → 303)</h2>
+        <button id="refresh-btn" type="button" class="btn btn-sm btn-outline-primary">Refresh list</button>
+      </div>
+
+      <p id="status-msg" class="text-secondary small mb-3" role="status" aria-live="polite">Loading appointments…</p>
+      <div id="appointments-list" class="d-flex flex-column gap-3"></div>
+    </section>
+
+    <details class="card border-0 shadow-sm mt-4">
+      <summary class="card-body fw-semibold">How to verify in DevTools</summary>
+      <div class="card-body pt-0 small text-secondary">
+        <ol class="mb-2">
+          <li>Open DevTools → <strong>Network</strong> tab and enable <strong>Preserve log</strong>.</li>
+          <li>Submit <strong>Create booking</strong> (with or without a file): watch <code>POST /api/v1/appointments/form/create</code> (<code>multipart/form-data</code>) return <strong>303 See Other</strong> with <code>Location: /bookings/v9/</code>, followed by <code>GET /bookings/v9/</code>.</li>
+          <li>If you attached a file, check <code>data/uploads/</code> and <code>data/appointments.json</code>, then click the attachment link to fetch it via <code>GET /uploads/...</code>.</li>
+          <li>Edit a booking (optionally attach a replacement file) and click <strong>Update (PATCH)</strong>: inspect the payload for <code>_method: PATCH</code>, sent to <code>/api/v1/appointments/form/update?id=...</code>, returning <strong>303</strong>. (Leaving file or optional mobile blank keeps the saved value.)</li>
+          <li>Click <strong>Delete (DELETE)</strong>: inspect the payload for <code>_method: DELETE</code>, sent to <code>/api/v1/appointments/form/delete?id=...</code>, returning <strong>303</strong>.</li>
+        </ol>
+        <p class="mb-0">JSON endpoints (<code>/api/v1/appointments/create</code>, <code>/update</code>, <code>/delete</code>) remain unchanged so V8 continues working.</p>
+      </div>
+    </details>
+  </main>
+
+  <script type="module" src="./index.js"></script>
+</body>
+
+</html>

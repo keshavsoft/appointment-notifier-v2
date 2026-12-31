@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Story 08 — JSON REST API Explorer (fetch)</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <main class="shell">
+    <nav class="breadcrumb" aria-label="Story navigation">
+      <a href="../index.html">← All Stories</a>
+      <a href="../09-spec-and-routes/index.html">Next: 09 OpenAPI Spec →</a>
+    </nav>
+
+    <header class="story-header">
+      <span class="badge">Story 08 · application/json · fetch()</span>
+      <h1>JSON REST API Explorer</h1>
+      <p class="story-note">Tests the classic JSON endpoints (<code>201 + Location</code>, <code>200</code>, <code>204</code>) side-by-side with the HTML form endpoints. Notice the last button proves V7 ignores <code>_method</code> on JSON requests (returns <code>405</code>).</p>
+    </header>
+
+    <section class="card" aria-labelledby="controls-heading">
+      <h2 id="controls-heading">Request Inputs</h2>
+      <div class="row">
+        <div class="field">
+          <label for="id-input">ID (for PATCH / DELETE / GET one)</label>
+          <input type="text" id="id-input" placeholder="Auto-filled after POST">
+        </div>
+        <div class="field">
+          <label for="date-input">Date</label>
+          <input type="date" id="date-input">
+        </div>
+        <div class="field">
+          <label for="name-input">Patient name</label>
+          <input type="text" id="name-input" value="JSON Demo">
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button type="button" id="btn-list" class="btn btn-get">GET /show</button>
+        <button type="button" id="btn-create" class="btn btn-post">POST /create (201)</button>
+        <button type="button" id="btn-patch" class="btn btn-patch">PATCH /update?id= (200)</button>
+        <button type="button" id="btn-delete" class="btn btn-delete">DELETE /delete?id= (204)</button>
+        <button type="button" id="btn-override-json" class="btn btn-warn">POST JSON + _method (405)</button>
+      </div>
+    </section>
+
+    <section class="card response-card" aria-labelledby="resp-heading">
+      <div class="resp-head">
+        <h2 id="resp-heading">Response</h2>
+        <span id="status-pill" class="status-pill" role="status" aria-live="polite">No request yet</span>
+      </div>
+      <p id="location-line" class="location-line"></p>
+      <pre id="output" class="output">{}</pre>
+    </section>
+  </main>
+
+  <script type="module" src="./index.js"></script>
+</body>
+
+</html>

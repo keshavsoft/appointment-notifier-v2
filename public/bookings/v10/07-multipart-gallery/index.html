@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Story 07 — Attachment Gallery (GET /uploads/…)</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <main class="shell">
+    <nav class="breadcrumb" aria-label="Story navigation">
+      <a href="../index.html">← All Stories</a>
+      <a href="../08-json-fetch-api/index.html">Next: 08 JSON API →</a>
+    </nav>
+
+    <header class="story-header">
+      <span class="badge">Story 07 · GET /uploads/…</span>
+      <h1>Attachment Gallery</h1>
+      <p class="story-note">Shows every booking that carries an uploaded file — proving raw binary bytes stay on disk in <code>data/uploads/</code> while <code>appointments.json</code> holds clean metadata. Safe images preview directly; other files open via <code>GET /uploads/&lt;storedAs&gt;</code> with <code>nosniff</code>.</p>
+    </header>
+
+    <p id="status" class="status" role="status" aria-live="polite">Loading attachments…</p>
+    <div id="gallery" class="grid"></div>
+  </main>
+
+  <script type="module" src="./index.js"></script>
+</body>
+
+</html>

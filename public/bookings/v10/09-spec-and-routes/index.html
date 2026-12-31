@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Story 09 — OpenAPI Spec &amp; Routes</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <main class="shell">
+    <nav class="breadcrumb" aria-label="Story navigation">
+      <a href="../index.html">← All Stories</a>
+      <a href="../01-urlencoded-create/index.html">Restart: 01 Create →</a>
+    </nav>
+
+    <header class="story-header">
+      <span class="badge">Story 09 · GET /openapi3.json</span>
+      <h1>Live OpenAPI Contract &amp; Routes</h1>
+      <p class="story-note">One single <code>openapi3.json</code> file defines every route, validation rule, content type, and <code>303</code> redirect in this app. Below is rendered live from <code>GET /openapi3.json</code>.</p>
+    </header>
+
+    <p id="status" class="status" role="status" aria-live="polite">Loading spec…</p>
+
+    <section class="card" aria-labelledby="routes-heading">
+      <h2 id="routes-heading">Registered Routes</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Path</th>
+              <th>Operation ID</th>
+              <th>Content Types</th>
+              <th>Responses</th>
+            </tr>
+          </thead>
+          <tbody id="routes-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <details class="card raw-card">
+      <summary>Inspect raw <code>/openapi3.json</code></summary>
+      <pre id="raw-spec" class="output"></pre>
+    </details>
+  </main>
+
+  <script type="module" src="./index.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Story 05 — Multipart Upload Create (Zero JS)</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <main class="shell">
+    <nav class="breadcrumb" aria-label="Story navigation">
+      <a href="../index.html">← All Stories</a>
+      <a href="../06-multipart-edit-replace/index.html">Next: 06 Replace File →</a>
+    </nav>
+
+    <header class="story-header">
+      <span class="badge">Story 05 · multipart/form-data → 303 · Zero JS</span>
+      <h1>Create Booking With File</h1>
+      <p class="story-note">Zero JavaScript on this page. Adding <code>enctype="multipart/form-data"</code> sends text fields and real binary file bytes together in one <code>POST</code>. OpenAPI Simple V7 writes the file lazily to <code>data/uploads/</code> only after AJV validation passes.</p>
+    </header>
+
+    <section class="card" aria-labelledby="upload-heading">
+      <h2 id="upload-heading">New Appointment + Attachment</h2>
+      <form action="/api/v1/appointments/form/create" method="POST" enctype="multipart/form-data" aria-labelledby="upload-heading">
+        <div class="field">
+          <label for="date">Date <span aria-hidden="true">*</span></label>
+          <input type="date" id="date" name="date" required aria-describedby="date-help">
+          <span id="date-help" class="help">Format: YYYY-MM-DD.</span>
+        </div>
+
+        <div class="field">
+          <label for="patientName">Patient name <span aria-hidden="true">*</span></label>
+          <input type="text" id="patientName" name="patientName" minlength="1" autocomplete="name" required>
+        </div>
+
+        <div class="field">
+          <label for="mobile">Mobile number (optional)</label>
+          <input type="tel" id="mobile" name="mobile" inputmode="tel" autocomplete="tel" minlength="7" maxlength="15" pattern="[0-9+\-\s]+">
+        </div>
+
+        <div class="field">
+          <label for="attachment">Attachment (optional)</label>
+          <input type="file" id="attachment" name="attachment" aria-describedby="file-help">
+          <span id="file-help" class="help">Any small image, PDF, or text file under 1 MB. Leaving it blank skips creating <code>data/uploads/</code>.</span>
+        </div>
+
+        <button type="submit" class="btn-purple">Upload &amp; Create booking</button>
+      </form>
+    </section>
+
+    <aside class="callout">
+      <strong>Try both paths:</strong>
+      <ul>
+        <li>Leave Attachment empty → V7 skips the empty browser file part cleanly.</li>
+        <li>Pick an image/PDF/text file → raw bytes land in <code>data/uploads/&lt;uuid&gt;-&lt;name&gt;</code>, metadata lands in <code>data/appointments.json</code>.</li>
+      </ul>
+    </aside>
+  </main>
+</body>
+
+</html>

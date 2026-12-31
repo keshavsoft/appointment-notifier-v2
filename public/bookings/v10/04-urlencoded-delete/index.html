@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Story 04 — Delete Form (_method=DELETE)</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <main class="shell">
+    <nav class="breadcrumb" aria-label="Story navigation">
+      <a href="../index.html">← All Stories</a>
+      <a href="../05-multipart-upload/index.html">Next: 05 Upload →</a>
+    </nav>
+
+    <header class="story-header">
+      <span class="badge">Story 04 · POST → DELETE · _method</span>
+      <h1>Delete Confirmation</h1>
+      <p class="story-note">Never use a plain <code>GET</code> link to delete data. This confirmation form sends <code>POST</code> with hidden <code>_method=DELETE</code> and <code>?id=</code> in the action URL; V7 runs <code>deleteById</code> and replies <code>303</code> → <code>/bookings/v9/</code>.</p>
+    </header>
+
+    <p id="status" class="status" role="status" aria-live="polite">Checking record ID…</p>
+
+    <section id="picker" class="card" hidden aria-labelledby="picker-heading">
+      <h2 id="picker-heading">Pick a booking to delete</h2>
+      <div id="picker-list" class="picker-list"></div>
+    </section>
+
+    <section id="confirm" class="card" hidden aria-labelledby="confirm-heading">
+      <h2 id="confirm-heading">Confirm Deletion</h2>
+      <dl id="summary" class="summary"></dl>
+
+      <form id="delete-form" method="POST" aria-labelledby="confirm-heading">
+        <input type="hidden" name="_method" value="DELETE">
+        <div class="actions">
+          <a class="btn-cancel" href="../02-urlencoded-list/index.html">Cancel</a>
+          <button type="submit" class="btn-danger">Delete permanently (POST → DELETE)</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="./index.js"></script>
+</body>
+
+</html>

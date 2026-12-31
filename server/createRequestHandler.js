@@ -7,7 +7,7 @@ function normalizePathname(pathname) {
 }
 
 function isApiPath(pathname) {
-  return pathname === "/api" || pathname.startsWith("/api/");
+  return pathname === "/api" || pathname.startsWith("/api/") || pathname.startsWith("/uploads/");
 }
 
 export function createRequestHandler({ openApiApp, publicDir }) {

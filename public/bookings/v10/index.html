@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookings V10 — OpenAPI Simple V7 Story Gallery</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <main class="shell">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">CareCall · Zero-Dependency Showcase</p>
+        <h1>Bookings V10 — Every Story in Its Own Folder</h1>
+        <p class="lead">Standalone HTML, CSS, and minimal vanilla JS pages showcasing every capability of <code>openapi-simple/v7</code>. No CDN, no frameworks, zero shared assets.</p>
+      </div>
+      <nav class="nav-links" aria-label="Other booking versions">
+        <a href="../index.html">All Bookings</a>
+        <a href="../v9/index.html">V9 All-in-One</a>
+        <a href="../v8/index.html">V8 Auto JSON</a>
+      </nav>
+    </header>
+
+    <section aria-labelledby="urlencoded-heading" class="group">
+      <h2 id="urlencoded-heading">Part 1 — Classic HTML Forms (<code>application/x-www-form-urlencoded</code>)</h2>
+      <div class="grid">
+        <a class="card" href="./01-urlencoded-create/index.html">
+          <span class="badge badge-post">POST → 303 · Zero JS</span>
+          <h3>01. Create Form</h3>
+          <p>Pure HTML form submission with no JavaScript at all. Creates a booking and follows the OpenAPI <code>303</code> redirect.</p>
+        </a>
+
+        <a class="card" href="./02-urlencoded-list/index.html">
+          <span class="badge badge-get">GET → 200 JSON</span>
+          <h3>02. List Bookings</h3>
+          <p>Fetches saved rows from <code>/api/v1/appointments/show</code> and links straight into Edit, Delete, and Replace File stories.</p>
+        </a>
+
+        <a class="card" href="./03-urlencoded-edit/index.html">
+          <span class="badge badge-patch">POST → PATCH · _method</span>
+          <h3>03. Edit Form</h3>
+          <p>Native HTML <code>POST</code> with hidden <code>_method=PATCH</code> and <code>?id=</code> in the query string.</p>
+        </a>
+
+        <a class="card" href="./04-urlencoded-delete/index.html">
+          <span class="badge badge-delete">POST → DELETE · _method</span>
+          <h3>04. Delete Confirmation</h3>
+          <p>Native HTML <code>POST</code> with hidden <code>_method=DELETE</code> and <code>?id=</code> in the query string.</p>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="multipart-heading" class="group">
+      <h2 id="multipart-heading">Part 2 — File Uploads (<code>multipart/form-data</code>)</h2>
+      <div class="grid">
+        <a class="card" href="./05-multipart-upload/index.html">
+          <span class="badge badge-mp">MULTIPART → 303 · Zero JS</span>
+          <h3>05. Create With File</h3>
+          <p>Pure HTML <code>enctype="multipart/form-data"</code> upload with zero JS. Stores raw bytes in <code>data/uploads/</code> and metadata in JSON.</p>
+        </a>
+
+        <a class="card" href="./06-multipart-edit-replace/index.html">
+          <span class="badge badge-mp">MULTIPART + _method=PATCH</span>
+          <h3>06. Replace or Keep File</h3>
+          <p>Edit a booking and optionally replace its attachment. Leaving the file input empty preserves the existing file.</p>
+        </a>
+
+        <a class="card" href="./07-multipart-gallery/index.html">
+          <span class="badge badge-get">GET /uploads/…</span>
+          <h3>07. Attachment Gallery</h3>
+          <p>Inspect saved file metadata (<code>filename</code>, <code>contentType</code>, <code>size</code>, <code>storedAs</code>) and open files safely from disk.</p>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="api-heading" class="group">
+      <h2 id="api-heading">Part 3 — JSON REST API &amp; Contract Inspection</h2>
+      <div class="grid">
+        <a class="card" href="./08-json-fetch-api/index.html">
+          <span class="badge badge-json">fetch() · 201 / 200 / 204</span>
+          <h3>08. JSON API Explorer</h3>
+          <p>Call the JSON endpoints directly, inspect status codes and <code>Location</code> headers, and test why <code>_method</code> is ignored for JSON.</p>
+        </a>
+
+        <a class="card" href="./09-spec-and-routes/index.html">
+          <span class="badge badge-get">GET /openapi3.json</span>
+          <h3>09. OpenAPI Spec &amp; Routes</h3>
+          <p>Read the live <code>openapi3.json</code> contract driving every route, schema rule, content type, and redirect in this app.</p>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Every folder inside <code>public/bookings/v10/</code> is 100% self-contained — open any folder and read its story on its own.</p>
+    </footer>
+  </main>
+</body>
+
+</html>
